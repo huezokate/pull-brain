@@ -1,0 +1,33 @@
+{
+  "name": "pull-brain",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "sanity": "tsx scripts/f13-sanity.ts",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=pull-brain"
+  },
+  "dependencies": {
+    "apca-w3": "^0.1.9",
+    "culori": "^4.0.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright-core": "^1.62.0",
+    "tailwindcss": "^4.2.2",
+    "tsx": "^4.23.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

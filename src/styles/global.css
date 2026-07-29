@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* Everything themable routes through --f13-* custom properties set by the
+   engine on <html>. Components never hardcode color/pad/gap/radius/duration. */
+
+body {
+  background: var(--f13-bg);
+  color: var(--f13-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  transition: background var(--f13-dur), color var(--f13-dur);
+}
+
+/* Human-intervention alert flash. Cycle length rides --f13-dur so the motion
+   axis governs it: motion 0 → 0s duration → browsers hold the resting frame,
+   the banner stays solid red (still unmissable, just not strobing). */
+@keyframes alert-flash {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 color-mix(in oklch, var(--f13-danger) 55%, transparent); }
+  50% { opacity: 0.82; box-shadow: 0 0 32px 6px color-mix(in oklch, var(--f13-danger) 55%, transparent); }
+}
+
+.alert-flash {
+  animation: alert-flash calc(var(--f13-dur) * 3) ease-in-out infinite;
+}
+
+/* Brain ticker — continuous marquee. Speed set inline from the motion axis. */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Split-flap digit — train-departure-board flip on change. */
+@keyframes flap-in {
+  0% { transform: rotateX(-88deg); }
+  60% { transform: rotateX(16deg); }
+  100% { transform: rotateX(0deg); }
+}
+.flap-cell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--f13-bg);
+  border: 1px solid var(--f13-border);
+  border-radius: 4px;
+  animation: flap-in 160ms ease-out;
+  transform-origin: center;
+  backface-visibility: hidden;
+}
+/* The split-flap signature: a hairline across the middle. */
+.flap-cell::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--f13-border);
+}
+
+/* ---- 8-bit crew pager (deliberately outside the F13 system) ---- */
+
+/* Hard square blink — steps(1), no easing. 8-bit doesn't fade. */
+@keyframes pager-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+.pager-blink { animation: pager-blink 0.9s steps(1) infinite; }
+
+/* LCD scanlines over the screen area. */
+.lcd-screen {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
